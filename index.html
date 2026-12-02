@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bellam Vinay Sai | Data Science & Analytics Portfolio — Dubai</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-soft: #ccfbf1;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.4rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 3.5rem 0 2.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .badge.neutral {
+      background: var(--surface-alt);
+      color: var(--muted);
+    }
+
+    h1.hero-title {
+      font-size: clamp(2rem, 4.5vw, 2.85rem);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--accent-dark);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero-desc {
+      max-width: 740px;
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.3rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* Sections */
+    section {
+      padding: 3rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 0.3rem;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+
+    .card .meta {
+      font-size: 0.84rem;
+      color: var(--accent-dark);
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .card ul {
+      padding-left: 1.15rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .card li {
+      margin-bottom: 0.35rem;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: auto;
+    }
+
+    .tag {
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.24rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    /* Timeline / Education */
+    .item-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    .item-date {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .item-org {
+      font-size: 0.92rem;
+      color: var(--accent-dark);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .item-row p, .item-row li {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .item-row ul {
+      padding-left: 1.15rem;
+      margin-top: 0.35rem;
+    }
+
+    /* Contact Box */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .contact-item strong {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-item span, .contact-item a {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .contact-item a {
+      color: var(--accent-dark);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <div class="brand">Bellam Vinay Sai<span>.</span></div>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="badge-row">
+        <span class="badge">Dubai, UAE</span>
+        <span class="badge">UAE Student Visa (Internships &amp; Employment Eligible)</span>
+        <span class="badge neutral">M.Sc. Data Science @ UE Dubai</span>
+      </div>
+      <h1 class="hero-title">Bellam Vinay Sai</h1>
+      <div class="hero-subtitle">M.Sc. Data Science Candidate | Junior Data &amp; Business Analyst | B.Tech (ECE)</div>
+      <p class="hero-desc">
+        Analytical M.Sc. Data Science candidate at the University of Europe for Applied Sciences (Dubai) with a B.Tech
+        in Electronics &amp; Communication Engineering and hands-on experience in Python programming, data analysis,
+        systems testing, and project coordination. Proven ability to streamline operational workflows, track performance
+        metrics, and translate technical findings into actionable insights. Seeking a Data Science / Data Analytics
+        Internship or Junior Analyst role in Dubai.
+      </p>
+      <div class="cta-group">
+        <a class="btn btn-primary" href="#projects">Explore Projects</a>
+        <a class="btn btn-secondary" href="#contact">Get in Touch</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Key Technical Projects</h2>
+        <p class="section-sub">Hands-on systems engineering, quality analysis, and architecture research.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div>
+            <div class="meta">Systems Engineering &amp; Quality Optimization</div>
+            <h3>Embedded Systems &amp; Quality Optimization Project</h3>
+            <p>
+              Participated actively in the design, quality analysis, and structural deployment of integrated
+              hardware-software solutions, isolating bottlenecks through systematic testing.
+            </p>
+            <ul>
+              <li>Authored technical findings and delivered end-of-stage milestone presentations to project stakeholders.</li>
+            </ul>
+          </div>
+          <div class="tag-list">
+            <span class="tag">Python</span>
+            <span class="tag">C++</span>
+            <span class="tag">Quality Analysis</span>
+            <span class="tag">System Testing</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="meta">Communication &amp; System Architecture</div>
+            <h3>Engineering Research &amp; Network Architecture Analysis</h3>
+            <p>
+              Evaluated modern communication technologies and system architecture efficiency, applying analytical
+              frameworks to optimize resource management.
+            </p>
+            <ul>
+              <li>Analyzed communication architectures and resource efficiency to support structured technical decisions.</li>
+            </ul>
+          </div>
+          <div class="tag-list">
+            <span class="tag">Network Architecture</span>
+            <span class="tag">Analytical Frameworks</span>
+            <span class="tag">Resource Management</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Core Competencies &amp; Technical Skills</h2>
+        <p class="section-sub">Technical, operational, and analytical capabilities aligned with Dubai analytics roles.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Data &amp; Programming</h3>
+          <p>Python (Data Analysis), C++, Statistical Problem-Solving, Data Tracking &amp; Reporting</p>
+        </div>
+        <div class="card">
+          <h3>Business &amp; Operations</h3>
+          <p>Business Analysis, Operational Workflow Management, Strategic Planning, Project Coordination</p>
+        </div>
+        <div class="card">
+          <h3>Tools &amp; Software</h3>
+          <p>Microsoft Office Suite (Excel, PowerPoint, Word), Technical Documentation</p>
+        </div>
+        <div class="card">
+          <h3>Professional Strengths</h3>
+          <p>Cross-Functional Collaboration, Stakeholder Presentations, Deadline-Driven Execution, Analytical Thinking</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Professional Experience</h2>
+        <p class="section-sub">Agile testing, operational tracking, and project execution.</p>
+      </div>
+      <div class="item-row">
+        <div class="item-top">
+          <div class="item-title">Embedded Systems &amp; Operations Intern</div>
+          <div class="item-date">09/2024 – 10/2024</div>
+        </div>
+        <div class="item-org">Retech Solutions Pvt. Ltd. | Chennai, India</div>
+        <ul>
+          <li>Collaborated with cross-functional engineering and project teams to execute agile development cycles and system testing under strict deadlines.</li>
+          <li>Managed operational data tracking and workflow documentation, improving task execution visibility across project milestones.</li>
+          <li>Assisted senior leads in strategic project planning, task execution mapping, and technical reporting to ensure alignment with corporate goals.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Education &amp; Certifications</h2>
+        <p class="section-sub">Graduate study in Dubai and undergraduate engineering foundation.</p>
+      </div>
+
+      <div class="item-row">
+        <div class="item-top">
+          <div class="item-title">Master of Science (M.Sc.) – Data Science</div>
+          <div class="item-date">In Progress</div>
+        </div>
+        <div class="item-org">University of Europe for Applied Sciences (UE) | Dubai, UAE</div>
+      </div>
+
+      <div class="item-row">
+        <div class="item-top">
+          <div class="item-title">Bachelor of Technology (B.Tech) – Electronics and Communication Engineering</div>
+          <div class="item-date">2021 – 2025</div>
+        </div>
+        <div class="item-org">Ponnaiyah Ramajayam Institute of Science and Technology (PRIST University) | Thanjavur, India</div>
+        <p>First Class (CGPA: 7.07/10)</p>
+      </div>
+
+      <div class="grid-2" style="margin-top: 1.25rem;">
+        <div class="card">
+          <h3>Certifications</h3>
+          <ul>
+            <li>Python Programming Certification (GUVI – IIT Madras)</li>
+            <li>C++ Programming Certification (GUVI – IIT Madras)</li>
+            <li>Embedded Systems Training Certification (Retech Solutions Pvt. Ltd.)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Languages &amp; Availability</h3>
+          <ul>
+            <li><strong>Languages:</strong> English (C1 – Proficient), Telugu (Native), Tamil (B2 – Conversational), Hindi (A2 – Elementary), German (A1 – Basic)</li>
+            <li><strong>Nationality:</strong> Indian</li>
+            <li><strong>Availability:</strong> Immediate Joining</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Contact Information</h2>
+        <p class="section-sub">Dubai, UAE | UAE Student Visa (Eligible for Internships &amp; Employment)</p>
+      </div>
+      <div class="contact-box">
+        <div class="contact-item">
+          <strong>Email</strong>
+          <a href="mailto:vinaysaibellam123@gmail.com">vinaysaibellam123@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <strong>Phone</strong>
+          <span>[+971 XX XXX XXXX] / +91 9959067936</span>
+        </div>
+        <div class="contact-item">
+          <strong>LinkedIn</strong>
+          <span>[linkedin.com/in/your-profile]</span>
+        </div>
+        <div class="contact-item">
+          <strong>GitHub / Portfolio</strong>
+          <a href="https://github.com/vinaysaibellam">github.com/vinaysaibellam</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Bellam Vinay Sai &bull; Dubai, UAE
+  </footer>
+
+</body>
+</html>
